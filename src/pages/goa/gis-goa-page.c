@@ -110,38 +110,43 @@ sync_provider_widget (ProviderWidget *provider_widget)
 }
 
 static void
-add_account_to_provider (ProviderWidget *provider_widget)
+add_account_to_provider_cb (GObject      *source_object,
+                            GAsyncResult *result,
+                            gpointer      user_data)
 {
+	GoaProvider *provider = GOA_PROVIDER (source_object);
 	GError *error = NULL;
-	GtkWidget *dialog;
-	GisGoaPage *page = provider_widget->page;
-	GisGoaPagePrivate *priv = page->priv;
-	GtkWindow *parent = GTK_WINDOW (gtk_widget_get_toplevel (GTK_WIDGET (page)));
+	GoaObject *object;
 
-	dialog = gtk_dialog_new_with_buttons (_("Add Account"),
-                                          parent,
-                                          GTK_DIALOG_MODAL
-                                          | GTK_DIALOG_DESTROY_WITH_PARENT
-                                          | GTK_DIALOG_USE_HEADER_BAR,
-                                          NULL, NULL);
-
-	goa_provider_add_account (provider_widget->provider,
-                              priv->goa_client,
-                              GTK_DIALOG (dialog),
-                              GTK_BOX (gtk_dialog_get_content_area (GTK_DIALOG (dialog))),
-                              &error);
-
-  /* this will fire the `account-added` signal, which will do
-   * the syncing of displayed_account on its own */
+	object = goa_provider_add_account_finish (provider, result, &error);
 
 	if (error) {
 		if (!g_error_matches (error, GOA_ERROR, GOA_ERROR_DIALOG_DISMISSED))
-			g_warning ("fart %s", error->message);
-		goto out;
+			g_warning ("Error adding account: %s", error->message);
+		g_error_free (error);
 	}
 
-out:
-	gtk_widget_destroy (dialog);
+	/* The account-added signal will handle syncing displayed_account */
+	if (object)
+		g_object_unref (object);
+}
+
+static void
+add_account_to_provider (ProviderWidget *provider_widget)
+{
+	GisGoaPage *page = provider_widget->page;
+	GisGoaPagePrivate *priv = page->priv;
+	GtkWidget *parent = gtk_widget_get_toplevel (GTK_WIDGET (page));
+
+	goa_provider_add_account (provider_widget->provider,
+	                          priv->goa_client,
+	                          parent,
+	                          NULL,  /* cancellable */
+	                          add_account_to_provider_cb,
+	                          provider_widget);
+
+	/* The account-added signal callback will handle
+	 * the syncing of displayed_account on its own */
 }
 
 static void

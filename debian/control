@@ -2,12 +2,11 @@ Source: gooroom-initial-setup
 Section: x11
 Priority: optional
 Maintainer: Gooroom Maintainers <gooroom@gooroom.kr>
-Build-Depends: debhelper (>= 9),
+Build-Depends: debhelper-compat (= 13),
                gnome-common,
                pkg-config,
                libgtk-3-dev,
                intltool,
-               autotools-dev,
                libglib2.0-dev,
                libpango1.0-dev,
                libnm-dev (>= 1.2),
@@ -18,7 +17,7 @@ Build-Depends: debhelper (>= 9),
                libpwquality-dev,
                libsecret-1-dev,
                libgnome-desktop-3-dev (>= 3.7.5),
-Standards-Version: 3.9.8
+Standards-Version: 4.6.2
 
 Package: gooroom-initial-setup
 Architecture: any

@@ -4,10 +4,10 @@ export DEB_LDFLAGS_MAINT_APPEND=-Wl,--as-needed -Wl,-O1
 export DEB_BUILD_MAINT_OPTIONS=hardening=+all
 
 override_dh_auto_configure:
-	./autogen.sh
+	sh ./autogen.sh
 	dh_auto_configure -- \
 		--disable-silent-rules \
 		--libexecdir=$$\{prefix}/lib/gooroom-initial-setup
 
 %:
-	dh $@ --parallel --with autotools-dev
+	dh $@
