@@ -1,0 +1,12 @@
+[Unit]
+Description=Remove stale gooroom-initial-setup LightDM config
+DefaultDependencies=no
+Before=display-manager.service
+After=local-fs.target
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh -c 'if ! getent passwd gis >/dev/null 2>&1 && [ -f /etc/lightdm/lightdm.conf.d/95_gooroom-initial-setup.conf ]; then rm -f /etc/lightdm/lightdm.conf.d/95_gooroom-initial-setup.conf; fi'
+
+[Install]
+WantedBy=multi-user.target

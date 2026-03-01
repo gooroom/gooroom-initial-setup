@@ -8,6 +8,13 @@ if [ "$1" = "purge" ] ; then
                         userdel -rf gis || echo "Could not remove gooroom-initial-setup user."
                 fi
         fi
+
+        rm -f /etc/lightdm/lightdm.conf.d/95_gooroom-initial-setup.conf
+
+        if [ -d /run/systemd/system ]; then
+                systemctl disable gooroom-initial-setup-cleanup.service >/dev/null 2>&1 || true
+                systemctl daemon-reload >/dev/null 2>&1 || true
+        fi
 fi
 
 exit 0

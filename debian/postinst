@@ -9,4 +9,11 @@ if ! getent passwd gis >/dev/null; then
         adduser gis netdev
 fi
 
+if [ "$1" = "configure" ]; then
+        if [ -d /run/systemd/system ]; then
+                systemctl daemon-reload >/dev/null 2>&1 || true
+                systemctl enable gooroom-initial-setup-cleanup.service >/dev/null 2>&1 || true
+        fi
+fi
+
 exit 0
