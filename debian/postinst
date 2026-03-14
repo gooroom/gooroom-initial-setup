@@ -5,8 +5,11 @@ set -eu
 # creating gis user if it isn't already there
 if ! getent passwd gis >/dev/null; then
         adduser --system --allow-bad-names --quiet \
-            --home /var/tmp/gis --shell /bin/bash gis
-        adduser gis netdev
+            --home /var/tmp/gis --shell /bin/bash gis || {
+                echo "ERROR: Failed to create gis user" >&2
+                exit 1
+        }
+        adduser gis netdev || true
 fi
 
 if [ "$1" = "configure" ]; then

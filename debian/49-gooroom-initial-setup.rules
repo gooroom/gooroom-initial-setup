@@ -1,0 +1,12 @@
+// Allow the gooroom-initial-setup user (gis) to control the network
+// and manage users without prompting
+polkit.addRule(function(action, subject) {
+    if (subject.user == "gis" &&
+        (action.id.indexOf("org.freedesktop.NetworkManager.") == 0 ||
+         action.id == "kr.gooroom.InitialSetup.adduser" ||
+         action.id == "kr.gooroom.InitialSetup.userdel" ||
+         action.id == "kr.gooroom.InitialSetup.passwd" ||
+         action.id == "kr.gooroom.InitialSetup.usermod")) {
+        return polkit.Result.YES;
+    }
+});

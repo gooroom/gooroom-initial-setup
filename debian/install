@@ -1,1 +1,2 @@
 debian/gooroom-initial-setup.pkla /var/lib/polkit-1/localauthority/10-vendor.d/
+debian/49-gooroom-initial-setup.rules /usr/share/polkit-1/rules.d/
