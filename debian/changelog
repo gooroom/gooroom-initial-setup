@@ -1,3 +1,11 @@
+gooroom-initial-setup (5.0.0+grm5u1) unstable; urgency=medium
+
+  [ jongkyung.woo ]
+  * [8e48dc91] Fix stale 95_conf causing login failure after initial-setup crash
+  * [01cab8fd] gis 사용자 생성 실패 핸들링 + polkit rules 추가
+
+ -- Gooroom Autobuilder <jenkins@gooroom.kr>  Thu, 07 May 2026 16:44:18 +0900
+
 gooroom-initial-setup (5.0.0+grm5~alpha1) unstable; urgency=medium
 
   * Update version to gooroom-5.0 alpha1 release
