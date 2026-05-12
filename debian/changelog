@@ -1,3 +1,9 @@
+gooroom-initial-setup (5.0.0+grm5u1) gooroom-5.0; urgency=medium
+
+  * Release for gooroom-5.0 (Debian Trixie)
+
+ -- jongkyung.woo <jkwoo@gooroom.kr>  Tue, 12 May 2026 18:20:40 +0900
+
 gooroom-initial-setup (5.0.0+grm5~alpha1) unstable; urgency=medium
 
   * Update version to gooroom-5.0 alpha1 release

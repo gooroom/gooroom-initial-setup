@@ -1,0 +1,4 @@
+gooroom-initial-setup source: no-nmu-in-changelog
+gooroom-initial-setup source: source-nmu-has-incorrect-version-number
+gooroom-initial-setup source: latest-debian-changelog-entry-without-new-date
+gooroom-initial-setup source: unknown-field Original-Maintainer
