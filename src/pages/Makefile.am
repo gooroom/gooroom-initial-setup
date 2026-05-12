@@ -3,5 +3,4 @@ SUBDIRS = \
 	eulas \
 	network \
 	account \
-	goa \
 	summary

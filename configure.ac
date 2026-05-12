@@ -30,8 +30,6 @@ PKG_CHECK_MODULES([GIO], [gio-2.0])
 PKG_CHECK_MODULES([PANGO], pango >= 1.32.5)
 PKG_CHECK_MODULES(LIBNM, libnm >= 1.2)
 PKG_CHECK_MODULES(LIBNMA, libnma >= 1.0)
-PKG_CHECK_MODULES(GOA, [goa-1.0])
-PKG_CHECK_MODULES(GOA_BACKEND, [goa-backend-1.0])
 PKG_CHECK_MODULES(LIBSECRET, [libsecret-1])
 PKG_CHECK_MODULES(PWQUALITY, [pwquality])
 PKG_CHECK_MODULES(FONTCONFIG, fontconfig)
@@ -63,7 +61,6 @@ src/pages/language/Makefile
 src/pages/eulas/Makefile
 src/pages/account/Makefile
 src/pages/network/Makefile
-src/pages/goa/Makefile
 src/pages/summary/Makefile
 ])
 AC_OUTPUT

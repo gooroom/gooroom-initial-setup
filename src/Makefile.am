@@ -46,7 +46,6 @@ gooroom_initial_setup_LDADD = \
 	pages/eulas/libgiseulas.la \
 	pages/network/libgisnetwork.la \
 	pages/account/libgisaccount.la \
-	pages/goa/libgisgoa.la \
 	pages/summary/libgissummary.la
 
 resource_files = $(shell glib-compile-resources --sourcedir=$(srcdir) --generate-dependencies $(srcdir)/gresource.xml)

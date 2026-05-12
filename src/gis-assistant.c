@@ -32,7 +32,6 @@
 #include "pages/eulas/gis-eulas-page.h"
 #include "pages/account/gis-account-page.h"
 #include "pages/network/gis-network-page.h"
-#include "pages/goa/gis-goa-page.h"
 #include "pages/summary/gis-summary-page.h"
 
 #define LOGONAME "/usr/share/icons/vendor/scalable/emblems/emblem-vendor-white.svg"
@@ -65,7 +64,6 @@ static PageData page_table[] = {
 	{ "eula",     gis_prepare_eulas_page    },
 	{ "network",  gis_prepare_network_page  },
 	{ "account",  gis_prepare_account_page  },
-	{ "goa",      gis_prepare_goa_page      },
 	{ "summary",  gis_prepare_summary_page  },
 	{ NULL, NULL }
 };
