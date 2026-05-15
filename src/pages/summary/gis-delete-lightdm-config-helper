@@ -1,3 +1,5 @@
 #!/bin/sh
 
 /bin/rm -f /etc/lightdm/lightdm.conf.d/95_gooroom-initial-setup.conf
+/bin/mkdir -p /var/lib/gooroom-initial-setup
+/usr/bin/touch /var/lib/gooroom-initial-setup/done

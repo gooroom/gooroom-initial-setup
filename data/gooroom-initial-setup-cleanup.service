@@ -6,7 +6,7 @@ After=local-fs.target
 
 [Service]
 Type=oneshot
-ExecStart=/bin/sh -c 'if ! getent passwd gis >/dev/null 2>&1 && [ -f /etc/lightdm/lightdm.conf.d/95_gooroom-initial-setup.conf ]; then rm -f /etc/lightdm/lightdm.conf.d/95_gooroom-initial-setup.conf; fi'
+ExecStart=/usr/lib/gooroom-initial-setup/gooroom-initial-setup-cleanup
 
 [Install]
 WantedBy=multi-user.target

@@ -1,0 +1,37 @@
+#!/bin/sh
+# Boot-time cleanup for gooroom-initial-setup.
+# Runs before display-manager.service to:
+#   1. Remove stale live-image autologin (autologin-user=user|live|debian)
+#      that survived disk install.
+#   2. Self-heal gis user if install-time adduser was skipped.
+#   3. Remove 95_conf only when initial-setup has confirmed completion
+#      (/var/lib/gooroom-initial-setup/done marker).
+
+set -u
+
+LIGHTDM_DIR=/etc/lightdm/lightdm.conf.d
+STALE_AUTOLOGIN=$LIGHTDM_DIR/90-autologin.conf
+GIS_CONF=$LIGHTDM_DIR/95_gooroom-initial-setup.conf
+DONE_MARKER=/var/lib/gooroom-initial-setup/done
+
+# 1. Strip live-image autologin (orphan file, autologin-user pointing at
+#    a non-existent live user — causes lightdm to fail first boot).
+if [ -f "$STALE_AUTOLOGIN" ] && \
+   grep -qE '^autologin-user=(user|live|debian)$' "$STALE_AUTOLOGIN"; then
+    rm -f "$STALE_AUTOLOGIN"
+fi
+
+# 2. gis user self-heal: if missing and initial-setup never confirmed done,
+#    install must have skipped postinst — recreate so 95_conf can take effect.
+if ! getent passwd gis >/dev/null 2>&1; then
+    if [ ! -f "$DONE_MARKER" ]; then
+        adduser --system --allow-bad-names --quiet \
+            --home /var/tmp/gis --shell /bin/bash gis >/dev/null 2>&1 || true
+        adduser gis netdev >/dev/null 2>&1 || true
+    elif [ -f "$GIS_CONF" ]; then
+        # done marker present (initial-setup completed) + gis purged → stale conf.
+        rm -f "$GIS_CONF"
+    fi
+fi
+
+exit 0

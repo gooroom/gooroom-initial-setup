@@ -1,3 +1,12 @@
+gooroom-initial-setup (5.0.2+grm5u1) gooroom-5.0; urgency=medium
+
+  * Harden cleanup.service for first-boot recovery (gis self-heal +
+    stale autologin removal + done marker gate)
+  * Disable idle/screensaver lock via system gschema override (gis has
+    no password, runtime gsettings risked first-boot hang)
+
+ -- jongkyung.woo <jkwoo@gooroom.kr>  Tue, 19 May 2026 10:37:17 +0900
+
 gooroom-initial-setup (5.0.1+grm5u1) gooroom-5.0; urgency=medium
 
   * Fix initial-setup for Trixie compatibility
