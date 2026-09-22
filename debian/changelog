@@ -1,10 +1,25 @@
-gooroom-initial-setup (5.0.0+grm5u1) unstable; urgency=medium
+gooroom-initial-setup (5.0.2+grm5u1) gooroom-5.0; urgency=medium
 
-  [ jongkyung.woo ]
-  * [8e48dc91] Fix stale 95_conf causing login failure after initial-setup crash
-  * [01cab8fd] gis 사용자 생성 실패 핸들링 + polkit rules 추가
+  * Harden cleanup.service for first-boot recovery (gis self-heal +
+    stale autologin removal + done marker gate)
+  * Disable idle/screensaver lock via system gschema override (gis has
+    no password, runtime gsettings risked first-boot hang)
 
- -- Gooroom Autobuilder <jenkins@gooroom.kr>  Thu, 07 May 2026 16:44:18 +0900
+ -- jongkyung.woo <jkwoo@gooroom.kr>  Tue, 19 May 2026 10:37:17 +0900
+
+gooroom-initial-setup (5.0.1+grm5u1) gooroom-5.0; urgency=medium
+
+  * Fix initial-setup for Trixie compatibility
+  * Remove --systemd from gnome-session (unsupported in trixie)
+  * Migrate polkit .pkla to .rules for trixie polkitd
+
+ -- jongkyung.woo <jkwoo@gooroom.kr>  Wed, 13 May 2026 08:04:40 +0900
+
+gooroom-initial-setup (5.0.0+grm5u1) gooroom-5.0; urgency=medium
+
+  * Release for gooroom-5.0 (Debian Trixie)
+
+ -- jongkyung.woo <jkwoo@gooroom.kr>  Tue, 12 May 2026 18:20:40 +0900
 
 gooroom-initial-setup (5.0.0+grm5~alpha1) unstable; urgency=medium
 
