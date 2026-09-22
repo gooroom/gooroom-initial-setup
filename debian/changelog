@@ -1,3 +1,12 @@
+gooroom-initial-setup (5.0.3+grm5u1) gooroom-5.0; urgency=medium
+
+  * fix(pkg): 릴리즈 이력을 되살린다
+  * fix(pkg): usr 아래에만 담는다
+  * Merge remote-tracking branch 'origin/gooroom-jenkins' into gooroom-5.0
+  * Version 5.0.0+grm5u1 released
+
+ -- jongkyung.woo <jkwoo@gooroom.kr>  Wed, 23 Sep 2026 08:01:32 +0900
+
 gooroom-initial-setup (5.0.2+grm5u1) gooroom-5.0; urgency=medium
 
   * Harden cleanup.service for first-boot recovery (gis self-heal +
