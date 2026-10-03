@@ -1,6 +1,6 @@
 // Allow the gooroom-initial-setup (gis) user to manage network and users
 polkit.addRule(function(action, subject) {
-    if (subject.user === "gis" &&
+    if (subject.user === "gis" && subject.active && subject.local &&
         (action.id.indexOf("org.freedesktop.NetworkManager.") === 0 ||
          action.id === "kr.gooroom.InitialSetup.adduser" ||
          action.id === "kr.gooroom.InitialSetup.userdel" ||

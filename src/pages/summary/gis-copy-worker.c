@@ -116,6 +116,16 @@ main (int argc, char **argv)
 	gboolean retval;
 	GOptionContext *context;
 
+	/* Runs as root through pkexec: only the initial-setup user (gis) may use it. */
+	{
+		const char *pk_uid = g_getenv ("PKEXEC_UID");
+		struct passwd *gis = getpwnam ("gis");
+		if (pk_uid && (!gis || (uid_t) atoi (pk_uid) != gis->pw_uid)) {
+			g_warning ("Permission denied.");
+			return EXIT_FAILURE;
+		}
+	}
+
 	context = g_option_context_new (NULL);
 	g_option_context_add_main_entries (context, option_entries, NULL);
 	retval = g_option_context_parse (context, &argc, &argv, &error);
