@@ -1,3 +1,9 @@
+gooroom-initial-setup (4.2.0+grm4u1) unstable; urgency=medium
+
+  * [#1423] Only the first-boot setup can copy files with administrator rights; other local users are refused.
+
+ -- Gooroom Autobuilder <jenkins@gooroom.kr>  Wed, 07 Oct 2026 14:06:32 +0900
+
 gooroom-initial-setup (4.1.0+grm4u1) unstable; urgency=medium
 
   [ boyeon.choi ]
