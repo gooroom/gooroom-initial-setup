@@ -1,3 +1,9 @@
+gooroom-initial-setup (5.1.0+grm5u1) gooroom-5.0; urgency=medium
+
+  * [#1422] Only the first-boot setup can copy files with administrator rights; other local users are refused.
+
+ -- jongkyung.woo <jkwoo@gooroom.kr>  Wed, 07 Oct 2026 12:56:53 +0900
+
 gooroom-initial-setup (5.0.3+grm5u1) gooroom-5.0; urgency=medium
 
   * fix(pkg): 릴리즈 이력을 되살린다
